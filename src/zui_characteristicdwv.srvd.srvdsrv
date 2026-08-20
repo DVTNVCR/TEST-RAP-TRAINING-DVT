@@ -1,0 +1,7 @@
+@EndUserText.label: 'Service Def for CharacteristicDwv'
+@ObjectModel.leadingEntity.name: 'ZC_CharacteristicDwv'
+define service ZUI_CharacteristicDwv {
+  expose ZC_CharacteristicDwv as MatCharacterics;
+  expose ZC_ValueSetLinkDwv   as ValueSetAssociation;
+  expose ZC_ValueSetVhDwv     as ValueSetValueHelp;
+}

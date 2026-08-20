@@ -1,0 +1,10 @@
+{
+  "BASEINFO": {
+    "FROM": [
+      "ZZT_RAP_CHAR"
+    ],
+    "ASSOCIATED": [
+      "ZR_VALUESETLINKDWV"
+    ]
+  }
+}

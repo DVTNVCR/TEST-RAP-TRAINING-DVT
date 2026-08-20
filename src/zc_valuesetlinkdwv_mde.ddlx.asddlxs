@@ -1,0 +1,87 @@
+@Metadata.layer: #CORE
+@UI: {
+  headerInfo: {
+    typeName: 'Value Set Link',
+    typeNamePlural: 'Value Set Links',
+    title: {
+      type: #STANDARD,
+      label: 'Value Set Link',
+      value: 'AssociationUuid'
+    }
+  },
+  presentationVariant: [{
+    qualifier: 'pvariant',
+    sortOrder: [{
+      by: 'LocalLastChanged',
+      direction: #DESC
+    }]
+  }]
+}
+annotate view ZC_ValueSetLinkDwv with
+{
+  @UI.facet: [ {
+    id: 'idIdentification',
+    purpose: #STANDARD,
+    type: #IDENTIFICATION_REFERENCE,
+    label: 'Characteristic to Value Set',
+    position: 10
+  } ]
+  @UI: { identification: [ { position: 10, label: 'Association UUID' } ] }
+  @EndUserText.label: 'Association UUID'
+  AssociationUuid;
+
+  @UI.lineItem: [ { position: 10, importance: #HIGH } ]
+  @UI.identification: [ { position: 10 } ]
+  @EndUserText.label: 'Sequence'
+  Sequence;
+
+  @UI.lineItem: [ { position: 20, importance: #HIGH } ]
+  @UI.identification: [ { position: 20 } ]
+  @EndUserText.label: 'Characteristic UUID'
+  CharacteristicUuid;
+
+  @UI.lineItem: [ { position: 30, importance: #HIGH } ]
+  @UI.identification: [ { position: 30 } ]
+  @EndUserText.label: 'Characteristic Code'
+  CharacteristicCode;
+
+  @UI.lineItem: [ { position: 40, importance: #HIGH } ]
+  @UI.identification: [ { position: 40 } ]
+  @EndUserText.label: 'Value Set UUID'
+  @UI.hidden: true
+  ValuesetUuid;
+
+  @UI.lineItem: [ { position: 50, importance: #HIGH } ]
+  @UI.identification: [ { position: 50 } ]
+  @EndUserText.label: 'Value Set'
+  Valueset;
+
+  @UI.lineItem: [ { position: 60, importance: #HIGH } ]
+  @UI.identification: [ { position: 60 } ]
+  @EndUserText.label: 'Is Temporary'
+  IsTemporary;
+
+  @UI.lineItem: [ { position: 70, importance: #MEDIUM } ]
+  @UI.identification: [ { position: 70 } ]
+  @EndUserText.label: 'Created By'
+  CreatedBy;
+
+  @UI.lineItem: [ { position: 80, importance: #MEDIUM } ]
+  @UI.identification: [ { position: 80 } ]
+  @EndUserText.label: 'Created At'
+  CreatedAt;
+
+  @UI.lineItem: [ { position: 90, importance: #MEDIUM } ]
+  @UI.identification: [ { position: 90 } ]
+  @EndUserText.label: 'Changed By'
+  LastChangedBy;
+
+  @UI.lineItem: [ { position: 100, importance: #MEDIUM } ]
+  @UI.identification: [ { position: 100 } ]
+  @EndUserText.label: 'Changed At'
+  LastChangedAt;
+
+  @UI.hidden: true
+  LocalLastChanged;
+
+}

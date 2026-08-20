@@ -1,0 +1,14 @@
+{
+  "BASEINFO": {
+    "FROM": [
+      "ZR_VALUESETLINKDWV"
+    ],
+    "ASSOCIATED": [
+      "ZC_CHARACTERISTICDWV",
+      "ZR_CHARACTERISTICDWV"
+    ],
+    "BASE": [
+      "ZR_VALUESETLINKDWV"
+    ]
+  }
+}

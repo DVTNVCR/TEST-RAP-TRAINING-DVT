@@ -1,0 +1,125 @@
+@Metadata.layer: #CORE
+@UI: {
+  headerInfo: {
+    typeName: 'Characteristic',
+    typeNamePlural: 'Characteristics',
+    title: {
+      type: #STANDARD,
+      label: 'Characteristic',
+      value: 'CharacteristicCode'
+    }
+  },
+  presentationVariant: [{
+    sortOrder: [{
+      by: 'LocalLastChanged',
+      direction: #DESC
+    }],
+    visualizations: [{
+      type: #AS_LINEITEM
+    }],
+      maxItems: 25
+  }]
+}
+annotate view ZC_CharacteristicDwv with
+{
+  @UI.facet: [{
+    id: 'idIdentification',
+    type: #IDENTIFICATION_REFERENCE,
+    label: 'Characteristic',
+    position: 10
+   },
+   {
+    id: 'idLineItem',
+    type: #LINEITEM_REFERENCE,
+    label: 'Associated Value Sets',
+    targetElement: '_ValueSetLink',
+    position: 20
+   }]
+
+  @UI.hidden: true
+  CharacteristicUUID;
+
+  @UI.lineItem: [ {
+    position: 10 ,
+    importance: #MEDIUM,
+    label: 'Characteristic Code'
+  } ]
+  @UI.identification: [ {
+    position: 10 ,
+    label: 'Characteristic Code'
+  } ]
+  CharacteristicCode;
+
+  @UI.lineItem: [ {
+      position: 20 ,
+      importance: #MEDIUM,
+      label: 'Description'
+    } ]
+  @UI.identification: [ {
+    position: 20 ,
+    label: 'Description'
+  } ]
+  Description;
+  @UI.lineItem: [ {
+    position: 30 ,
+    importance: #MEDIUM,
+    label: 'Long Description'
+  } ]
+  @UI.identification: [ {
+    position: 30 ,
+    label: 'Long Description'
+  } ]
+  LongDescription;
+  @UI.lineItem: [ {
+    position: 40 ,
+    importance: #MEDIUM,
+    label: 'Multiple Iterations Allowed'
+  } ]
+  @UI.identification: [ {
+    position: 40 ,
+    label: 'Multiple Iterations Allowed'
+  } ]
+  MultipleIterations;
+  @UI.lineItem: [ {
+    position: 50 ,
+    importance: #MEDIUM,
+    label: 'Mode Code'
+  } ]
+  @UI.identification: [ {
+    position: 50 ,
+    label: 'Mode Code'
+  } ]
+  ModeCode;
+  @UI.lineItem: [ {
+    position: 60 ,
+    importance: #MEDIUM,
+    label: 'Temporary Characteristic'
+  } ]
+  @UI.identification: [ {
+    position: 60 ,
+    label: 'Temporary Characteristic'
+  } ]
+  IsTemporary;
+  @UI.lineItem: [ {
+    position: 70 ,
+    importance: #MEDIUM,
+    label: 'Created By'
+  } ]
+  @UI.identification: [ {
+    position: 70 ,
+    label: 'Created By'
+  } ]
+  CreatedBy;
+  @UI.lineItem: [ {
+    position: 80 ,
+    importance: #MEDIUM,
+    label: 'Date Created'
+  } ]
+  @UI.identification: [ {
+    position: 80 ,
+    label: 'Date Created'
+  } ]
+  CreatedAt;
+  @UI.hidden: true
+  LocalLastChanged;
+}

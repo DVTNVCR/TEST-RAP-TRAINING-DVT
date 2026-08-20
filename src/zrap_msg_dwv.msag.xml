@@ -1,0 +1,42 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<abapGit version="v1.0.0" serializer="LCL_OBJECT_MSAG" serializer_version="v1.0.0">
+ <asx:abap xmlns:asx="http://www.sap.com/abapxml" version="1.0">
+  <asx:values>
+   <T100A>
+    <ARBGB>ZRAP_MSG_DWV</ARBGB>
+    <MASTERLANG>E</MASTERLANG>
+    <STEXT>RAP training message class</STEXT>
+   </T100A>
+   <T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>ZRAP_MSG_DWV</ARBGB>
+     <MSGNR>001</MSGNR>
+     <TEXT>Characteristic Code &amp;1 already exists</TEXT>
+    </T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>ZRAP_MSG_DWV</ARBGB>
+     <MSGNR>002</MSGNR>
+     <TEXT>
+
+
+
+
+
+002
+
+
+
+Enter a Characteristic Code</TEXT>
+    </T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>ZRAP_MSG_DWV</ARBGB>
+     <MSGNR>003</MSGNR>
+     <TEXT>Value Set &amp;1 is already linked to this Characteristic</TEXT>
+    </T100>
+   </T100>
+  </asx:values>
+ </asx:abap>
+</abapGit>

@@ -1,0 +1,107 @@
+managed;
+strict ( 2 );
+with draft;
+
+define behavior for ZR_CharacteristicDwv alias Characteristic
+implementation in class zbp_r_characteristicdwv unique
+persistent table zzt_rap_char
+draft table zzt_char_dwv_d
+lock master total etag LastChangedAt
+authorization master ( global )
+etag master LocalLastChanged
+{
+  field ( readonly, numbering : managed )
+  CharacteristicUUID;
+
+  //part 2
+  field ( mandatory : create )
+  CharacteristicCode;
+
+  field ( readonly )
+  CreatedBy,
+  CreatedAt,
+  LastChangedBy,
+  LastChangedAt,
+  LocalLastChanged;
+
+  create ( precheck );
+  update ( precheck );
+  delete;
+  association _ValueSetLink { create; with draft; }
+
+  //part 2
+  validation validateCharacteristicCode on save { create; field CharacteristicCode; }
+  determination syncCodeToValueSetLinks on modify { field CharacteristicCode; }
+
+
+  draft action Activate optimized;
+  draft action Discard;
+  draft action Edit;
+  draft action Resume;
+  draft determine action Prepare
+  {
+    validation validateCharacteristicCode; //part 2
+  }
+
+  mapping for zzt_rap_char
+    {
+      CharacteristicCode = characteristic_code;
+      CharacteristicUUID = characteristic_uuid;
+      Description        = description;
+      LongDescription    = long_description;
+      MultipleIterations = multiple_iterations;
+      ModeCode           = mode_code;
+      IsTemporary        = is_temporary;
+      CreatedBy          = created_by;
+      CreatedAt          = created_at;
+      LastChangedAt      = last_changed_at;
+      LastChangedBy      = last_changed_by;
+      LocalLastChanged   = local_last_changed;
+    }
+
+}
+
+define behavior for ZR_ValueSetLinkDwv alias ValueSetLink
+implementation in class zbp_r_valuesetlinkdwv unique
+persistent table zzt_rap_associat
+draft table zzt_vslink_dwv_d
+lock dependent by _Characteristic
+authorization dependent by _Characteristic
+etag master LocalLastChanged
+{
+
+  field ( readonly, numbering : managed )
+  AssociationUuid;
+
+  field ( readonly )
+  CharacteristicUuid,
+  LocalLastChanged,
+  CreatedBy,
+  CreatedAt,
+  LastChangedBy,
+  LastChangedAt,
+  CharacteristicCode;
+
+  update;
+  delete;
+
+  association _Characteristic { with draft; }
+
+  determination setCharacteristicCode on modify { create; }  //part 2
+
+  mapping for zzt_rap_associat
+    {
+      AssociationUuid    = association_uuid;
+      Sequence           = sequence;
+      CharacteristicUUID = characteristic_uuid;
+      ValueSetUUID       = valueset_uuid;
+      CharacteristicCode = characteristic_code;
+      ValueSet           = valueset;
+      IsTemporary        = is_temporary;
+      CreatedBy          = created_by;
+      CreatedAt          = created_at;
+      LastChangedAt      = last_changed_at;
+      LastChangedBy      = last_changed_by;
+      LocalLastChanged   = local_last_changed;
+    }
+}
